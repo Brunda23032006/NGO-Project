@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule Activity{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <a href="{{ url_for('activity') }}" class="btn btn-outline-secondary btn-sm mb-3">
+                <i class="fas fa-arrow-left"></i> Back to Tracking View
+            </a>
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-calendar-plus"></i> Create New Event Log</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('add_activity') }}" method="POST">
+                        
+                        <div class="mb-3">
+                            <label for="activity_name" class="form-label">Activity Name / Heading</label>
+                            <input type="text" class="form-control" id="activity_name" name="activity_name" required placeholder="e.g. Free Health Checkup Camp">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Detailed Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3" placeholder="Describe scope objectives..."></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="activity_date" class="form-label">Scheduled Date</label>
+                                <input type="date" class="form-control" id="activity_date" name="activity_date" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="activity_time" class="form-label">Scheduled Time</label>
+                                <input type="time" class="form-control" id="activity_time" name="activity_time">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Venue Location Address</label>
+                                <input type="text" class="form-control" id="location" name="location" placeholder="e.g. Community Center Hall B">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="beneficiary_count" class="form-label">Beneficiary Attendance Count</label>
+                                <input type="number" class="form-control" id="beneficiary_count" name="beneficiary_count" min="0" value="0">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="staff_id" class="form-label">Assigned Leader In-Charge</label>
+                                <select class="form-select" id="staff_id" name="staff_id">
+                                    <option value="" selected>None - Leave Unassigned</option>
+                                    {% for staff in staff_members %}
+                                        <option value="{{ staff.STAFF_ID }}">{{ staff.STAFF_NAME }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="ngo_id" class="form-label">Hosting NGO Branch</label>
+                                <select class="form-select" id="ngo_id" name="ngo_id" required>
+                                    <option value="" disabled selected>Select organizing branch</option>
+                                    {% for ngo in ngos %}
+                                        <option value="{{ ngo.NGO_ID }}">{{ ngo.NGO_NAME }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Current Progress Status</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="Planned" selected>Planned</option>
+                                <option value="Ongoing">Ongoing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('activity') }}" class="btn btn-light me-md-2">Cancel</a>
+                            <button type="submit" class="btn btn-success">Save Activity Record</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('activity_date').valueAsDate = new Date();
+</script>
+{% endblock %}

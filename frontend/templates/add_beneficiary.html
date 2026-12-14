@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Add Beneficiary{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <a href="{{ url_for('beneficiary') }}" class="btn btn-outline-secondary btn-sm mb-3">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-user-plus"></i> Add New Beneficiary</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('add_beneficiary') }}" method="POST">
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="beneficiary_name" class="form-label">Beneficiary Full Name</label>
+                                <input type="text" class="form-control" id="beneficiary_name" name="beneficiary_name" required placeholder="Full Name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone_no" class="form-label">Phone Number</label>
+                                <input type="text" class="form-control" id="phone_no" name="phone_no" placeholder="Contact number">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="age" class="form-label">Age</label>
+                                <input type="number" class="form-control" id="age" name="age" min="0" placeholder="Age">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select" id="gender" name="gender">
+                                    <option value="" disabled selected>Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Street Address</label>
+                            <input type="text" class="form-control" id="address" name="address" placeholder="Address line">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" name="city" placeholder="City">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="state" class="form-label">State</label>
+                                <input type="text" class="form-control" id="state" name="state" placeholder="State">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="need_type" class="form-label">Primary Need Type</label>
+                                <select class="form-select" id="need_type" name="need_type" required>
+                                    <option value="" disabled selected>Select Support Area</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Shelter">Shelter</option>
+                                    <option value="Employment">Employment</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="ngo_id" class="form-label">Assigned NGO</label>
+                                <select class="form-select" id="ngo_id" name="ngo_id" required>
+                                    <option value="" disabled selected>Select Managing NGO</option>
+                                    {% for ngo in ngos %}
+                                        <option value="{{ ngo.NGO_ID }}">{{ ngo.NGO_NAME }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="Active" selected>Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('beneficiary') }}" class="btn btn-light me-md-2">Cancel</a>
+                            <button type="submit" class="btn btn-success">Save Beneficiary Record</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Add NGO{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Add New NGO</h2>
+
+    <hr>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>NGO Name</label>
+            <input type="text" name="ngo_name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Registration Number</label>
+            <input type="text" name="registration_no" class="form-control" required>
+        </div>
+
+
+        <div class="mb-3">
+            <label>Contact Number</label>
+            <input type="text" name="contact_no" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>City</label>
+            <input type="text" name="city" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save NGO
+        </button>
+
+        <a href="/ngo" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

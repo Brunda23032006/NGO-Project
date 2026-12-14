@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Donations Ledger{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="fas fa-hand-holding-heart"></i> Donation Ledger</h2>
+        <a href="{{ url_for('add_donation') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Record New Donation
+        </a>
+    </div>
+    <hr>
+    <p>Track incoming items, inventory contributions, and distributions.</p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if donations and donations|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>S.No.</th>
+                                <th>Donation ID</th>
+                                <th>Donor</th>
+                                <th>Assigned NGO</th>
+                                <th>Type</th>
+                                <th>Quantity / Items</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in donations %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td><strong>#{{ d.DONATION_ID }}</strong></td>
+                                <td>{{ d.DONOR_NAME }}</td>
+                                <td>{{ d.NGO_NAME }}</td>
+                                <td><span class="badge bg-secondary">{{ d.DONATION_TYPE }}</span></td>
+                                <td><strong>{{ d.QUANTITY or '0' }}</strong> <span class="text-muted">{{ d.UNIT or 'units' }}</span></td>
+                                <td>{{ d.DONATION_DATE }}</td>
+                                <td>
+                                    {% if d.STATUS == 'Received' %}
+                                        <span class="badge bg-success">Received</span>
+                                    {% elif d.STATUS == 'Pending' %}
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                    {% elif d.STATUS == 'Processed' %}
+                                        <span class="badge bg-info text-dark">Processed</span>
+                                    {% else %}
+                                        <span class="badge bg-primary">Distributed</span>
+                                    {% endif %}
+                                </td>
+                                <td><small class="text-muted">{{ d.DESCRIPTION or '-' }}</small></td>
+                                <td class="text-center">
+                                    <form action="{{ url_for('delete_donation', donation_id=d.DONATION_ID) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?');" style="display:inline;">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            <i class="fas fa-trash-alt"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                    <h5>No Donation Records Found</h5>
+                    <p class="text-muted">Click the button above to record the first inventory distribution receipt.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

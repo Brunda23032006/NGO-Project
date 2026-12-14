@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Directory{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="fas fa-user-tie"></i> Staff Directory</h2>
+        <a href="{{ url_for('add_staff') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Staff Member
+        </a>
+    </div>
+    <hr>
+    <p>Monitor your active organization workforce, roles, salaries, and assignments.</p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if staff_list and staff_list|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>S.No.</th>
+                                <th>Staff ID</th>
+                                <th>Staff Name</th>
+                                <th>Role / Position</th>
+                                <th>Contact Details</th>
+                                <th>Location</th>
+                                <th>Compensation / Hired Date</th>
+                                <th>Assigned NGO</th>
+                                <th>Status</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in staff_list %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td><strong>#{{ s.STAFF_ID }}</strong></td>
+                                <td>{{ s.STAFF_NAME }}</td>
+                                <td><span class="badge bg-light text-dark border">{{ s.POSITION }}</span></td>
+                                <td>
+                                    <small>
+                                        <i class="fas fa-phone text-muted"></i> {{ s.PHONE_NO }}<br>
+                                        <i class="fas fa-envelope text-muted"></i> {{ s.EMAIL or 'N/A' }}
+                                    </small>
+                                </td>
+                                <td><small>{{ s.CITY or 'N/A' }}, {{ s.STATE or 'N/A' }}</small></td>
+                                <td>
+                                    <small>
+                                        <strong>Salary:</strong> Rs{{ s.SALARY or '0.00' }}<br>
+                                        <strong>Joined:</strong> {{ s.JOINING_DATE or 'N/A' }}
+                                    </small>
+                                </td>
+                                <td>{{ s.NGO_NAME or 'Unassigned' }}</td>
+                                <td>
+                                    {% if s.STATUS == 'Active' %}
+                                        <span class="badge bg-success">Active</span>
+                                    {% elif s.STATUS == 'On Leave' %}
+                                        <span class="badge bg-warning text-dark">On Leave</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <form action="{{ url_for('delete_staff', staff_id=s.STAFF_ID) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?');" style="display:inline;">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            <i class="fas fa-trash-alt"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-id-card-alt fa-3x text-muted mb-3"></i>
+                    <h5>No Staff Profiles Found</h5>
+                    <p class="text-muted">Click the button above to register a team member to the platform database.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

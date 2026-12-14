@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Home - NGO Platform{% endblock %}
+
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded">
+    <h1 class="display-4"><i class="fas fa-hand-holding-heart"></i> NGO Resource Management Platform</h1>
+    <p class="lead">Manage donations, beneficiaries, and resources efficiently.</p>
+    <hr class="my-4">
+    
+    {% if session.get('user_id') %}
+    <a class="btn btn-primary btn-lg" href="/dashboard" role="button">
+        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+    </a>
+    {% else %}
+    <a class="btn btn-primary btn-lg" href="/login" role="button">
+        <i class="fas fa-sign-in-alt"></i> Login Now
+    </a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-building"></i> NGO Management</h5>
+                <p class="card-text">Manage multiple NGOs and track their activities.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-user-tie"></i> Donor Tracking</h5>
+                <p class="card-text">Keep track of all donors and their contributions.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-chart-pie"></i> Reports</h5>
+                <p class="card-text">Generate comprehensive reports and analytics.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

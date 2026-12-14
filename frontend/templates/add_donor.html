@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Add Donor{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Add New Donor</h2>
+    <hr>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>Donor Name</label>
+            <input type="text" name="donor_name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Phone Number</label>
+            <input type="text" name="phone_no" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>City</label>
+            <input type="text" name="city" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Total Amount</label>
+            <input type="number" step="0.01" name="total_amount" class="form-control" value="0">
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Donor
+        </button>
+
+        <a href="/donor" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>
+{% endblock %}

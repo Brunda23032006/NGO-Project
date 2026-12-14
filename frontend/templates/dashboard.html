@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2><i class="fas fa-chart-line"></i> Dashboard</h2>
+    <p class="text-muted">Welcome back, {{ session.get('email', 'User') }}</p>
+    <hr>
+
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-6 g-3 mb-4">
+        
+        <div class="col">
+            <div class="card bg-primary text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase mb-1" style="font-size: 0.75rem;">Total NGOs</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_ngos }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card bg-success text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase mb-1" style="font-size: 0.75rem;">Total Donors</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_donors }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card bg-info text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase mb-1" style="font-size: 0.75rem;">Total Donations</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_donations }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card bg-warning text-dark h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase mb-1" style="font-size: 0.75rem;">Total Beneficiaries</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_beneficiaries }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card bg-danger text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase mb-1" style="font-size: 0.75rem;">Total Staff</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_staff }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card bg-secondary text-white h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-uppercase mb-1" style="font-size: 0.75rem;">Activities</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_activities }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h3 class="mt-5 mb-3">Management Modules</h3>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a href="{{ url_for('ngo') }}" class="btn btn-outline-primary w-100 py-3 fw-semibold shadow-sm">
+                <i class="fas fa-building me-2"></i> NGO Management
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('donor') }}" class="btn btn-outline-success w-100 py-3 fw-semibold shadow-sm">
+                <i class="fas fa-user-shield me-2"></i> Donor Management
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('donation') }}" class="btn btn-outline-info w-100 py-3 fw-semibold shadow-sm">
+                <i class="fas fa-hand-holding-usd me-2"></i> Donations Ledger
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('beneficiary') }}" class="btn btn-outline-warning w-100 py-3 fw-semibold shadow-sm">
+                <i class="fas fa-users me-2"></i> Beneficiaries
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('staff') }}" class="btn btn-outline-danger w-100 py-3 fw-semibold shadow-sm">
+                <i class="fas fa-user-tie me-2"></i> Staff Directory
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('activity') }}" class="btn btn-outline-secondary w-100 py-3 fw-semibold shadow-sm">
+                <i class="fas fa-calendar-check me-2"></i> Activities
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

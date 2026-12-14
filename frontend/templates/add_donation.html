@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Record Donation{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <a href="{{ url_for('donation') }}" class="btn btn-outline-secondary btn-sm mb-3">
+                <i class="fas fa-arrow-left"></i> Back to Ledger
+            </a>
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-box"></i> Record Material Contribution Entry</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('add_donation') }}" method="POST">
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="donor_id" class="form-label">Donor Name</label>
+                                <select class="form-select" id="donor_id" name="donor_id" required>
+                                    <option value="" disabled selected>Select Giver</option>
+                                    {% for donor in donors %}
+                                        <option value="{{ donor.DONOR_ID }}">{{ donor.DONOR_NAME }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="ngo_id" class="form-label">Receiving NGO Branch</label>
+                                <select class="form-select" id="ngo_id" name="ngo_id" required>
+                                    <option value="" disabled selected>Select processing branch</option>
+                                    {% for ngo in ngos %}
+                                        <option value="{{ ngo.NGO_ID }}">{{ ngo.NGO_NAME }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="donation_type" class="form-label">Material Type</label>
+                                <select class="form-select" id="donation_type" name="donation_type" required>
+                                    <option value="" disabled selected>Select Categorization</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Clothes">Clothes</option>
+                                    <option value="Books">Books</option>
+                                    <option value="Medicines">Medicines</option>
+                                    <option value="Equipment">Equipment</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="donation_date" class="form-label">Donation Date</label>
+                                <input type="date" class="form-control" id="donation_date" name="donation_date" required>
+                            </div>
+                        </div>
+
+                        <div class="row bg-light p-3 rounded mb-3 border mx-0">
+                            <div class="col-md-6 mb-2">
+                                <label for="quantity" class="form-label">Quantity</label>
+                                <input type="number" class="form-control" id="quantity" name="quantity" required placeholder="e.g. 50">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label for="unit" class="form-label">Unit Metric</label>
+                                <input type="text" class="form-control" id="unit" name="unit" placeholder="e.g. Kgs, Boxes, Pieces">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="status" class="form-label">Processing Status</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Received" selected>Received</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Processed">Processed</option>
+                                    <option value="Distributed">Distributed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Item Description / Special Notes</label>
+                            <textarea class="form-control" id="description" name="description" rows="3" placeholder="Specify clothing sizes, food expiration dates, item conditions..."></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('donation') }}" class="btn btn-light me-md-2">Cancel</a>
+                            <button type="submit" class="btn btn-success">Save Entry Record</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Automatically fill today's date field
+document.getElementById('donation_date').valueAsDate = new Date();
+</script>
+{% endblock %}
